@@ -5,7 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SIGNALSHIELD AI | Financial Truth Engine</title>
+<meta name="description" content="SIGNALSHIELD AI is an evidence-first financial intelligence platform powered by four specialized AI agents.">
+
+<title>SIGNALSHIELD AI | Financial Intelligence Engine</title>
 
 <style>
 * {
@@ -18,6 +20,7 @@ body {
     background: #080d18;
     color: #edf2ff;
     font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
 
 header {
@@ -26,6 +29,8 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -48,11 +53,12 @@ main {
 h1 {
     font-size: 34px;
     margin-bottom: 10px;
+    line-height: 1.3;
 }
 
 .sub {
-    color: #94a3b8;
-    line-height: 1.6;
+    color: #b4c2d5;
+    line-height: 1.7;
 }
 
 .cards {
@@ -70,7 +76,7 @@ h1 {
 }
 
 .card small {
-    color: #94a3b8;
+    color: #b4c2d5;
 }
 
 .card h2 {
@@ -87,15 +93,26 @@ h1 {
     margin-top: 20px;
 }
 
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+    color: #edf2ff;
+}
+
 input {
     width: 100%;
     padding: 15px;
     background: #080d18;
-    border: 1px solid #35445e;
+    border: 1px solid #64748b;
     border-radius: 8px;
     color: white;
-    margin: 15px 0;
-    font-size: 15px;
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+input::placeholder {
+    color: #a5b4c7;
 }
 
 button {
@@ -106,6 +123,7 @@ button {
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
+    font-size: 15px;
 }
 
 button:hover {
@@ -114,17 +132,24 @@ button:hover {
 
 button:disabled {
     opacity: 0.6;
-    cursor: wait;
+    cursor: not-allowed;
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #65d8ff;
+    outline-offset: 4px;
 }
 
 #result {
     margin-top: 25px;
     line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 .agent {
     background: #0b1423;
-    border: 1px solid #35445e;
+    border: 1px solid #64748b;
     border-radius: 12px;
     padding: 20px;
 }
@@ -134,7 +159,7 @@ button:disabled {
 }
 
 .agent p {
-    color: #b9c9dc;
+    color: #c5d2e3;
     margin-top: 10px;
     font-size: 14px;
 }
@@ -169,15 +194,24 @@ button:disabled {
 }
 
 .disclaimer {
-    color: #94a3b8;
-    font-size: 12px;
+    color: #b4c2d5;
+    font-size: 13px;
     margin-top: 20px;
+}
+
+.error-message {
+    color: #ff9299;
+    margin-top: 15px;
 }
 
 footer {
     padding: 30px;
     text-align: center;
-    color: #64748b;
+    color: #94a3b8;
+}
+
+section {
+    scroll-margin-top: 20px;
 }
 
 @media(max-width:600px) {
@@ -192,6 +226,24 @@ footer {
     main {
         padding: 25px 18px;
     }
+
+    .panel {
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 </style>
 </head>
@@ -200,7 +252,16 @@ footer {
 
 <header>
     <div class="logo">◈ SIGNALSHIELD AI</div>
-    <div class="status" id="status">● Connecting...</div>
+
+    <div
+        class="status"
+        id="status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+    >
+        ● Connecting...
+    </div>
 </header>
 
 <main>
@@ -228,40 +289,67 @@ footer {
         </div>
 
         <div class="card">
-            <small>Evidence System</small>
-            <h2>Active</h2>
-            <small>Evidence verification workflow</small>
+            <small>Financial Data</small>
+            <h2>Source-Based</h2>
+            <small>Yahoo Finance data integration</small>
         </div>
 
         <div class="card">
             <small>Backend</small>
             <h2 id="backend">Checking...</h2>
-            <small>API connection</small>
+            <small>API connection status</small>
         </div>
 
     </div>
 
     <!-- COMPANY SEARCH -->
 
-    <section class="panel">
+    <section class="panel" aria-labelledby="search-heading">
 
-        <h2>Company Intelligence Search</h2>
+        <h2 id="search-heading">Company Intelligence Search</h2>
 
         <p class="sub">
-            Enter a company name or stock symbol to begin your research.
+            Enter a company name or ticker symbol to begin your research.
         </p>
 
-        <input
-            type="text"
-            id="company"
-            placeholder="Example: TCS, INFY, RELIANCE"
+        <form id="analysisForm">
+
+            <label for="company">
+                Company name or stock symbol
+            </label>
+
+            <input
+                type="text"
+                id="company"
+                name="company"
+                placeholder="Example: TCS, INFY, RELIANCE"
+                aria-describedby="company-help"
+                autocomplete="off"
+                required
+                maxlength="50"
+            >
+
+            <p id="company-help" class="sub">
+                Enter a valid company name or stock ticker.
+            </p>
+
+            <button
+                type="submit"
+                id="analyzeBtn"
+            >
+                Analyze Company →
+            </button>
+
+        </form>
+
+        <div
+            id="result"
+            role="region"
+            aria-label="Company analysis results"
+            aria-live="polite"
+            aria-atomic="false"
+            tabindex="-1"
         >
-
-        <button id="analyzeBtn" onclick="analyze()">
-            Analyze Company →
-        </button>
-
-        <div id="result">
             Your company analysis will appear here.
         </div>
 
@@ -269,9 +357,9 @@ footer {
 
     <!-- AGENT EXPLANATION -->
 
-    <section class="panel">
+    <section class="panel" aria-labelledby="workflow-heading">
 
-        <h2>How SIGNALSHIELD Works</h2>
+        <h2 id="workflow-heading">How SIGNALSHIELD Works</h2>
 
         <br>
 
@@ -286,16 +374,23 @@ footer {
 </main>
 
 <footer>
-    SIGNALSHIELD AI · Financial Truth Engine
+    SIGNALSHIELD AI · Financial Intelligence Engine
+
     <br><br>
+
     Built for intelligent and evidence-based financial research.
 </footer>
 
 <script>
 
-// CHECK BACKEND CONNECTION
+// ==========================================
+// 1. BACKEND CONNECTION
+// ==========================================
 
 async function checkBackend() {
+
+    const status = document.getElementById("status");
+    const backend = document.getElementById("backend");
 
     try {
 
@@ -307,32 +402,78 @@ async function checkBackend() {
 
         const data = await response.json();
 
-        document.getElementById("status").textContent =
-            "● " + data.status;
+        status.textContent = data.ai_configured
+            ? "● Backend Connected"
+            : "● Backend Online - AI Not Configured";
 
-        document.getElementById("backend").textContent =
-            "Online";
+        backend.textContent = "Online";
 
     } catch (error) {
 
-        document.getElementById("status").textContent =
-            "● Offline";
-
-        document.getElementById("backend").textContent =
-            "Offline";
+        status.textContent = "● Backend Offline";
+        backend.textContent = "Offline";
 
     }
+}
+
+
+// ==========================================
+// 2. HTML OUTPUT PROTECTION
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+
+    });
 
 }
 
 
-// COMPANY ANALYSIS
+// ==========================================
+// 3. DISPLAY AGENT RESULTS
+// ==========================================
 
-async function analyze() {
+function renderAgent(name, agent, className) {
 
-    const company = document
-        .getElementById("company")
-        .value.trim();
+    return `
+        <div class="agent ${className}">
+
+            <h3>${name}</h3>
+
+            <strong>
+                ${escapeHTML(agent.view)}
+            </strong>
+
+            <p>
+                ${escapeHTML(agent.message)}
+            </p>
+
+        </div>
+    `;
+
+}
+
+
+// ==========================================
+// 4. COMPANY ANALYSIS
+// ==========================================
+
+async function analyze(event) {
+
+    event.preventDefault();
+
+    const companyInput = document.getElementById("company");
+
+    const company = companyInput.value.trim();
 
     const result = document.getElementById("result");
 
@@ -343,11 +484,14 @@ async function analyze() {
         result.textContent =
             "Please enter a company name or stock symbol.";
 
+        companyInput.focus();
+
         return;
 
     }
 
     button.disabled = true;
+
     button.textContent = "Analyzing...";
 
     result.textContent =
@@ -369,83 +513,81 @@ async function analyze() {
 
         });
 
-        if (!response.ok) {
-            throw new Error("Analysis request failed");
-        }
-
         const data = await response.json();
 
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail || "Analysis request failed."
+            );
+
+        }
+
         if (!data.agents) {
-            throw new Error(data.error || "Invalid analysis response");
+            throw new Error("Invalid analysis response.");
         }
 
         const agents = data.agents;
 
+        const requiredAgents = [
+            "bull",
+            "bear",
+            "neutral",
+            "judge"
+        ];
+
+        for (const name of requiredAgents) {
+
+            if (
+                !agents[name] ||
+                typeof agents[name].view !== "string" ||
+                typeof agents[name].message !== "string"
+            ) {
+
+                throw new Error(
+                    "Incomplete response from " + name + " agent."
+                );
+
+            }
+
+        }
+
         result.innerHTML = `
 
-            <h2>${escapeHTML(data.company)} Analysis</h2>
+            <h2>
+                ${escapeHTML(data.company)} Analysis
+            </h2>
 
             <p class="sub">
-                Analysis Type: ${escapeHTML(data.analysis_type)}
+                Analysis Type:
+                ${escapeHTML(data.analysis_type)}
             </p>
 
             <div class="cards">
 
-                <div class="agent bull">
+                ${renderAgent(
+                    "🟢 BULL AGENT",
+                    agents.bull,
+                    "bull"
+                )}
 
-                    <h3>🟢 BULL AGENT</h3>
+                ${renderAgent(
+                    "🔴 BEAR AGENT",
+                    agents.bear,
+                    "bear"
+                )}
 
-                    <strong>
-                        ${escapeHTML(agents.bull.view)}
-                    </strong>
+                ${renderAgent(
+                    "⚖️ NEUTRAL AGENT",
+                    agents.neutral,
+                    "neutral"
+                )}
 
-                    <p>
-                        ${escapeHTML(agents.bull.message)}
-                    </p>
-
-                </div>
-
-                <div class="agent bear">
-
-                    <h3>🔴 BEAR AGENT</h3>
-
-                    <strong>
-                        ${escapeHTML(agents.bear.view)}
-                    </strong>
-
-                    <p>
-                        ${escapeHTML(agents.bear.message)}
-                    </p>
-
-                </div>
-
-                <div class="agent neutral">
-
-                    <h3>⚖️ NEUTRAL AGENT</h3>
-
-                    <strong>
-                        ${escapeHTML(agents.neutral.view)}
-                    </strong>
-
-                    <p>
-                        ${escapeHTML(agents.neutral.message)}
-                    </p>
-
-                </div>
-
-                <div class="agent judge">
-
-                    <h3>🛡️ JUDGE AGENT</h3>
-
-                    <strong>
-                        ${escapeHTML(agents.judge.view)}
-                    </strong>
-
-                    <p>
-                        ${escapeHTML(agents.judge.message)}
-                    </p>
-
-                </div>
+                ${renderAgent(
+                    "🛡️ JUDGE AGENT",
+                    agents.judge,
+                    "judge"
+                )}
 
             </div>
 
@@ -465,6 +607,8 @@ async function analyze() {
 
         `;
 
+        result.focus();
+
     } catch (error) {
 
         result.textContent =
@@ -473,6 +617,7 @@ async function analyze() {
     } finally {
 
         button.disabled = false;
+
         button.textContent = "Analyze Company →";
 
     }
@@ -480,26 +625,18 @@ async function analyze() {
 }
 
 
-// PREVENT HTML INJECTION IN API TEXT
+// ==========================================
+// 5. EVENT LISTENERS
+// ==========================================
 
-function escapeHTML(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, function(char) {
-
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-
-    });
-
-}
+document
+    .getElementById("analysisForm")
+    .addEventListener("submit", analyze);
 
 
-// START APPLICATION
+// ==========================================
+// 6. START APPLICATION
+// ==========================================
 
 checkBackend();
 
