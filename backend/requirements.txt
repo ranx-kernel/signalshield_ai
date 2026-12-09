@@ -1,0 +1,9 @@
+
+fastapi
+uvicorn
+yfinance
+pandas
+python-dotenv
+google-genai
+pytest
+httpx

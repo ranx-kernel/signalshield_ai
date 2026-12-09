@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SIGNALSHIELD AI | Financial Truth Engine</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080d18;
+    color: #edf2ff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 5%;
+    border-bottom: 1px solid #263247;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #66d9ff;
+}
+
+.status {
+    color: #55e6a5;
+    font-size: 13px;
+}
+
+main {
+    padding: 35px 5%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.sub {
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.card {
+    background: #111b2c;
+    border: 1px solid #263247;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.card small {
+    color: #94a3b8;
+}
+
+.card h2 {
+    margin: 12px 0;
+    color: #65d8ff;
+    font-size: 20px;
+}
+
+.panel {
+    background: #111b2c;
+    border: 1px solid #263247;
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #080d18;
+    border: 1px solid #35445e;
+    border-radius: 8px;
+    color: white;
+    margin: 15px 0;
+    font-size: 15px;
+}
+
+button {
+    padding: 13px 22px;
+    background: #168ac0;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0875a8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#result {
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+.agent {
+    background: #0b1423;
+    border: 1px solid #35445e;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.agent h3 {
+    margin-bottom: 12px;
+}
+
+.agent p {
+    color: #b9c9dc;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.bull {
+    border-left: 4px solid #39d98a;
+}
+
+.bear {
+    border-left: 4px solid #ff626c;
+}
+
+.neutral {
+    border-left: 4px solid #f5c451;
+}
+
+.judge {
+    border-left: 4px solid #65d8ff;
+}
+
+.verdict {
+    margin-top: 20px;
+    padding: 22px;
+    background: #0b1423;
+    border: 1px solid #65d8ff;
+    border-radius: 12px;
+}
+
+.verdict h3 {
+    color: #65d8ff;
+    margin-bottom: 12px;
+}
+
+.disclaimer {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+@media(max-width:600px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    header {
+        padding: 18px;
+    }
+
+    main {
+        padding: 25px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">◈ SIGNALSHIELD AI</div>
+    <div class="status" id="status">● Connecting...</div>
+</header>
+
+<main>
+
+    <h1>Financial Intelligence Dashboard</h1>
+
+    <p class="sub">
+        Evidence-first market research and intelligent risk analysis.
+    </p>
+
+    <!-- PLATFORM OVERVIEW -->
+
+    <div class="cards">
+
+        <div class="card">
+            <small>Platform</small>
+            <h2>AI Intelligence</h2>
+            <small>Financial research engine</small>
+        </div>
+
+        <div class="card">
+            <small>Analysis Agents</small>
+            <h2>4 Agents</h2>
+            <small>Bull · Bear · Neutral · Judge</small>
+        </div>
+
+        <div class="card">
+            <small>Evidence System</small>
+            <h2>Active</h2>
+            <small>Evidence verification workflow</small>
+        </div>
+
+        <div class="card">
+            <small>Backend</small>
+            <h2 id="backend">Checking...</h2>
+            <small>API connection</small>
+        </div>
+
+    </div>
+
+    <!-- COMPANY SEARCH -->
+
+    <section class="panel">
+
+        <h2>Company Intelligence Search</h2>
+
+        <p class="sub">
+            Enter a company name or stock symbol to begin your research.
+        </p>
+
+        <input
+            type="text"
+            id="company"
+            placeholder="Example: TCS, INFY, RELIANCE"
+        >
+
+        <button id="analyzeBtn" onclick="analyze()">
+            Analyze Company →
+        </button>
+
+        <div id="result">
+            Your company analysis will appear here.
+        </div>
+
+    </section>
+
+    <!-- AGENT EXPLANATION -->
+
+    <section class="panel">
+
+        <h2>How SIGNALSHIELD Works</h2>
+
+        <br>
+
+        <p class="sub">01 — Collect financial evidence</p>
+        <p class="sub">02 — Bull agent evaluates positive signals</p>
+        <p class="sub">03 — Bear agent identifies potential risks</p>
+        <p class="sub">04 — Neutral agent checks assumptions</p>
+        <p class="sub">05 — Judge produces an explainable conclusion</p>
+
+    </section>
+
+</main>
+
+<footer>
+    SIGNALSHIELD AI · Financial Truth Engine
+    <br><br>
+    Built for intelligent and evidence-based financial research.
+</footer>
+
+<script>
+
+// CHECK BACKEND CONNECTION
+
+async function checkBackend() {
+
+    try {
+
+        const response = await fetch("/api/health");
+
+        if (!response.ok) {
+            throw new Error("Backend unavailable");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("status").textContent =
+            "● " + data.status;
+
+        document.getElementById("backend").textContent =
+            "Online";
+
+    } catch (error) {
+
+        document.getElementById("status").textContent =
+            "● Offline";
+
+        document.getElementById("backend").textContent =
+            "Offline";
+
+    }
+
+}
+
+
+// COMPANY ANALYSIS
+
+async function analyze() {
+
+    const company = document
+        .getElementById("company")
+        .value.trim();
+
+    const result = document.getElementById("result");
+
+    const button = document.getElementById("analyzeBtn");
+
+    if (!company) {
+
+        result.textContent =
+            "Please enter a company name or stock symbol.";
+
+        return;
+
+    }
+
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+
+    result.textContent =
+        "Running Bull, Bear, Neutral and Judge analysis...";
+
+    try {
+
+        const response = await fetch("/api/analyze", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                company: company
+            })
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Analysis request failed");
+        }
+
+        const data = await response.json();
+
+        if (!data.agents) {
+            throw new Error(data.error || "Invalid analysis response");
+        }
+
+        const agents = data.agents;
+
+        result.innerHTML = `
+
+            <h2>${escapeHTML(data.company)} Analysis</h2>
+
+            <p class="sub">
+                Analysis Type: ${escapeHTML(data.analysis_type)}
+            </p>
+
+            <div class="cards">
+
+                <div class="agent bull">
+
+                    <h3>🟢 BULL AGENT</h3>
+
+                    <strong>
+                        ${escapeHTML(agents.bull.view)}
+                    </strong>
+
+                    <p>
+                        ${escapeHTML(agents.bull.message)}
+                    </p>
+
+                </div>
+
+                <div class="agent bear">
+
+                    <h3>🔴 BEAR AGENT</h3>
+
+                    <strong>
+                        ${escapeHTML(agents.bear.view)}
+                    </strong>
+
+                    <p>
+                        ${escapeHTML(agents.bear.message)}
+                    </p>
+
+                </div>
+
+                <div class="agent neutral">
+
+                    <h3>⚖️ NEUTRAL AGENT</h3>
+
+                    <strong>
+                        ${escapeHTML(agents.neutral.view)}
+                    </strong>
+
+                    <p>
+                        ${escapeHTML(agents.neutral.message)}
+                    </p>
+
+                </div>
+
+                <div class="agent judge">
+
+                    <h3>🛡️ JUDGE AGENT</h3>
+
+                    <strong>
+                        ${escapeHTML(agents.judge.view)}
+                    </strong>
+
+                    <p>
+                        ${escapeHTML(agents.judge.message)}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="verdict">
+
+                <h3>FINAL INTELLIGENCE VERDICT</h3>
+
+                <p>
+                    ${escapeHTML(agents.judge.message)}
+                </p>
+
+            </div>
+
+            <p class="disclaimer">
+                ${escapeHTML(data.disclaimer)}
+            </p>
+
+        `;
+
+    } catch (error) {
+
+        result.textContent =
+            "Unable to complete analysis: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Analyze Company →";
+
+    }
+
+}
+
+
+// PREVENT HTML INJECTION IN API TEXT
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+
+    });
+
+}
+
+
+// START APPLICATION
+
+checkBackend();
+
+</script>
+
+</body>
+</html>
