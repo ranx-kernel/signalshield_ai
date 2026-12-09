@@ -170,10 +170,10 @@ The analysis endpoint returns structured information including:
 ## 10. Screenshots
 
 ### SIGNALSHIELD AI Dashboard
-![Dashboard](docs/screenshots/Dashboard.png)
+![Dashboard](docs/Dashboard.png)
 
 ### Multi-Agent Analysis and Judge Verdict
-![AI Judging](docs/screenshots/Judging.png)
+![AI Judging](docs/Judging.png)
 
 ## 11. Future Enhancements
 
